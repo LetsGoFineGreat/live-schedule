@@ -223,7 +223,7 @@
   /* チケット型ボタン：左ピース（ラベル）＋右ピース（スタブ）で構成し、スタブが丸ごとちぎれる */
   .creserve::before,.reserve::before{
     content:"";position:absolute;top:50%;left:-8px;width:16px;height:16px;border-radius:50%;
-    background:#fff;transform:translateY(-50%);z-index:2;pointer-events:none;
+    background:var(--notch,#fff);transform:translateY(-50%);z-index:2;pointer-events:none;
   }
   .tlab{
     flex:1;display:flex;align-items:center;justify-content:center;
@@ -238,7 +238,7 @@
   }
   .tstub::after{
     content:"";position:absolute;top:50%;right:-8px;width:16px;height:16px;border-radius:50%;
-    background:#fff;transform:translateY(-50%);z-index:2;pointer-events:none;
+    background:var(--notch,#fff);transform:translateY(-50%);z-index:2;pointer-events:none;
   }
   .creserve .tstub{width:40px;}
   .creserve:hover .tlab,.creserve:hover .tstub,
@@ -261,6 +261,51 @@
   }
   /* 注記の各行は \n の位置で固定し、表示幅で勝手に折り返して行数が増えないようにする */
   .note-line{display:block;white-space:nowrap;letter-spacing:.06em;}
+
+  /* ---------- 自主企画フィーチャーカード（feature:1） ---------- */
+  .card.feature{
+    grid-column:1/-1;
+    background:var(--ink);color:#fff;
+    border:2px solid var(--ink);
+    flex-direction:row;
+  }
+  .card.feature .face{
+    flex:0 0 34%;aspect-ratio:auto;
+    background:#fff;border-bottom:0;border-right:2px solid var(--ink);
+    padding:0;
+  }
+  .card.feature .face img{object-fit:contain;}
+  .card.feature .cbody{padding:26px 28px;justify-content:center;gap:8px;}
+  .fbadge{
+    align-self:flex-start;background:#fff;color:var(--ink);
+    font-size:13px;font-weight:700;letter-spacing:.22em;
+    padding:5px 14px 5px 16px;
+  }
+  .card.feature .cdate{font-size:19px;color:#fff;white-space:nowrap;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:0;}
+  .card.feature .count{background:#fff;color:var(--ink);margin-left:10px;}
+  .card.feature .ctitle{font-size:clamp(25px,3.4vw,36px);line-height:1.32;min-height:0;-webkit-line-clamp:unset;}
+  .card.feature .ft-presents{display:block;font-size:13px;font-weight:700;letter-spacing:.18em;color:#cfcfcf;margin-bottom:6px;}
+  .card.feature .ft-line{display:block;white-space:nowrap;}
+  .card.feature .cvenue{font-size:16px;color:#e8e8e8;}
+  .card.feature .cacts{font-size:15px;font-weight:700;color:#fff;min-height:0;-webkit-line-clamp:2;}
+  .card.feature .cnote{
+    color:#fff;border:2px solid #fff;background:rgba(255,255,255,.08);
+    font-size:16px;padding:13px 12px;line-height:1.7;
+  }
+  .card.feature .creserve{max-width:420px;font-size:16px;color:var(--ink);}
+  .card.feature .tlab,.card.feature .tstub{background:#fff;}
+  .card.feature .tlab{border-right:2px dashed rgba(0,0,0,.35);padding:15px 0 15px 14px;}
+  .card.feature{--notch:var(--ink);}
+  .card.feature .creserve:hover .tlab,.card.feature .creserve:hover .tstub{background:#e8e8e8;}
+  @media (max-width:640px){
+    .card.feature{flex-direction:column;}
+    .card.feature .face{flex:none;aspect-ratio:1/1;min-height:0;border-right:0;border-bottom:2px solid var(--ink);}
+    .card.feature .cbody{padding:20px 18px 22px;}
+    .card.feature .creserve{max-width:none;}
+  }
+  .mq-item.mq-feature{height:150px;border:3px solid var(--ink);}
+  @media (max-width:640px){.mq-item.mq-feature{height:118px;}}
+
   .empty{
     border:1px solid var(--line);
     padding:44px 20px;text-align:center;color:var(--ink3);
@@ -476,6 +521,12 @@
     padding:12px 14px;
     text-align:center;
   }
+
+  .lb-desc{
+    margin-top:20px;font-size:14.5px;line-height:1.9;color:var(--ink);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .lb-desc:empty{display:none;}
   .lb-nav{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     width:100%;max-width:560px;margin-top:32px;
@@ -585,6 +636,7 @@
       <div id="lbDJ"></div>
       <div id="lbFood"></div>
       <div id="lbNote"></div>
+      <div class="lb-desc" id="lbDesc"></div>
       <div class="lb-actions">
         <span id="lbReserve"></span>
         <span id="lbCal"></span>
@@ -640,8 +692,8 @@ var EVENTS = [
   {d:"2027-01-08", t:"Nikoん presents『新春謝罪会見2027』", v:"渋谷CLUB QUATTRO & PIT ZERO", a:"Nikoん / 4chi / Aishwaya / Buddha Jane / IMAGE VIDEO / Laments / Mimosa / NEW BABYLON / OSMO / the pars / Umisaya / Yellow Beams / 閻魔此れ虚 / 彼女が僕を殺しても / 旧作 / 弱社男性 / 底なしのバケツのようにざらざら / トトトト / ハイエナカー / バカ / 桃蟹 / やさしくなれない / らんまん", n:24, img:"assets/nikon-shazai-2027.jpg", open:"12:30", start:"13:00", adv:"¥2,027", feeNote:"+1Drink", link:"https://eplus.jp/sf/detail/4228040001?P6=001&P1=0402&P59=1", links:[["e+","https://eplus.jp/sf/detail/4228040001?P6=001&P1=0402&P59=1"],["チケットぴあ","https://t.pia.jp/"],["ローチケ","https://l-tike.com/concert/mevent/?mid=774011"]], lt:"チケット", note:"特典付き手売り\nチケット（¥3,500）\nNikoんのライブ会場限定"},
   {d:"2027-01-10", t:"Golazo! -ZENKOKU TAIKAI 2027-", v:"下北沢BASEMENTBAR", a:"arigarnon friend's / Moethein / pudelhunds / Tattletale / ZOO KEEPER", dj:"JIN (Hyper Intensity) / HARUKI-BOY", food:"va nguoi bao ve", img:"assets/golazo-2027.jpg", open:"17:00", start:"17:30", price:"ADV ¥3,500 / DOOR ¥4,000 / STUDENT ¥2,500（各+1Drink ¥700）", link:"https://livepocket.jp/e/golazo_zt2027", lt:"チケット"},
 {d:"2027-01-16", t:"『ALCHL』", v:"下北沢THREE", a:"Glimpse Group / 神々のゴライコーズ / GRASAM ANIMAL", img:"assets/alchl.jpg", play:"18:30", open:"18:00", start:"18:30", price:"一般 ¥3,000（+1D） / STUDENTS ¥2,300（+1D）", link:"https://docs.google.com/forms/d/e/1FAIpQLSd9ee0_QiTh_O82xUE5_YMErL1N2vmp8WzcCH5yEUXa5ghCNw/viewform", fopt:"2027年1月16日(土)「ALCHL」@下北沢THREE", soldout:1},
-  {d:"2027-02-01", t:"Fine,Great presents『Let's go!!!! Fine,Great!!!! vol.7』", v:"下北沢THREE", a:"and more...", img:"assets/letsgo-vol7.jpg", price:"¥3,000（2drinks & Special sticker included）", link:"https://docs.google.com/forms/d/e/1FAIpQLSd9ee0_QiTh_O82xUE5_YMErL1N2vmp8WzcCH5yEUXa5ghCNw/viewform", fopt:"2027年2月1日(月)「Let's go!!!! Fine,Great!!!! vol.7」@下北沢THREE", note:"OPEN/START・出演バンド後日解禁"},
-{d:"2027-02-12", t:"ラコ&シュナ pre.『i love you ! 〜きっといまなら〜』", v:"下北沢BASEMENTBAR", a:"錯乱前戦 / フー・ドゥ・ユー・ラブ / THE TAROS", img:"assets/i-love-you.jpg", imgs:["assets/i-love-you.jpg","assets/i-love-you-2.jpg","assets/i-love-you-3.jpg"], open:"18:30", start:"19:00", adv:"¥3,000", door:"¥3,500", feeNote:"+1Drink", food:"クジラ荘（HOT DOG）", link:"https://livepocket.jp/e/i_love_you_kitto_now", lt:"チケット"},
+  {d:"2027-02-01", t:"Fine,Great presents『Let's go!!!! Fine,Great!!!! vol.7』", v:"下北沢THREE", a:"and more...", img:"assets/letsgo-vol7.jpg", price:"¥3,000（2drinks & Special sticker included）", link:"https://docs.google.com/forms/d/e/1FAIpQLSd9ee0_QiTh_O82xUE5_YMErL1N2vmp8WzcCH5yEUXa5ghCNw/viewform", fopt:"2027年2月1日(月) 「Let's Go!!! Fine,Great!!!×3 vol.7", note:"OPEN/START 後日解禁\n出演バンド後日解禁!!!!", feature:1, desc:"🗯️Special Live Information🗯️\n\n2027.2.1（mon）〜Fine,Great presents〜\n-——————————\nLet's go!!!! Fine,Great!!!!\nLet's go!!!! Fine,Great!!!!\nLet's go!!!! Fine,Great!!!! vol.7\n-——————————\nat 下北沢THREE\n\n●OPEN/START 後日解禁\n●¥3,000（2drinks & Special sticker included!!）\n\nw/\nand more...\n\n出演バンド後日解禁!!!!\n\n🎫チケット取り置きはプロフィール記載のバンドの予約フォームからお待ちしております！\n\n-こんにちは！！Fine,GreatのGt./Vo. 大瀧悠生です。そろそろ2026年も終わりを迎えようとしておりますが、皆様はどのようにお過ごしでしょうか？年末年始って忙しいような、暇なような、なんだか過ごし方難しくないですか？\nそんなあなたに朗報です！\n来年もやります！2027年2月1日Fine,Great自主企画Let's go!!!! Fine,Great!!!! ×3 vol.7開催！！\nFine,Greatも活動5年目に入りましたが、こんなペースで自主企画やるんだ...とびっくりしております。\n\n今回のチケット内容は例年と内容を少し変えて\n【チケット¥3,000（2ドリンク込み）＋当日限定フライヤーステッカー】\nになっております！！これは決してケチったとかではなく、「3ドリンク飲みきれないよ、、」という方が多かった為、今までの1ドリンク分を\"来場者限定フライヤーステッカー\"にしてみました！お酒大好き呑兵衛の人はごめんね！\n\n2027年もFine,Greatはたくさん発表できることがありますので、引き続き何卒よろしく！！"},
+  {d:"2027-02-12", t:"ラコ&シュナ pre.『i love you ! 〜きっといまなら〜』", v:"下北沢BASEMENTBAR", a:"錯乱前戦 / フー・ドゥ・ユー・ラブ / THE TAROS", img:"assets/i-love-you.jpg", imgs:["assets/i-love-you.jpg","assets/i-love-you-2.jpg","assets/i-love-you-3.jpg"], open:"18:30", start:"19:00", adv:"¥3,000", door:"¥3,500", feeNote:"+1Drink", food:"クジラ荘（HOT DOG）", link:"https://livepocket.jp/e/i_love_you_kitto_now", lt:"チケット"},
   {d:"2026-10-22", t:"THREE × UTERO pre. \"音音交換\"", v:"下北沢THREE", a:"弁天ランド / こっけ / デカりぼん / Silent Third / 心臓", img:"assets/onon-kokan.jpg"},
   {d:"2026-10-19", t:"4 SURE", v:"下北沢THREE", a:"COLUMBIAN NECKTIES (from DNK) / LBSTR", img:"assets/4-sure.jpg"},
   {d:"2026-10-15", t:"THREE × UTERO pre. \"音音交換\"", v:"福岡UTERO", a:"弁天ランド / こっけ / デカりぼん / Silent Third / 心臓", img:"assets/onon-kokan.jpg"},
@@ -1077,10 +1129,11 @@ document.getElementById("rangeLabel").textContent = Math.min.apply(null, yearsAl
   if (!box || !track) return;
   var sorted = upcoming.slice().sort(function(a, b){ return parseD(a.d) - parseD(b.d); });
   var withImg = sorted.filter(function(ev){ return ev.img || (ev.imgs && ev.imgs.length); });
+  withImg.sort(function(a,b){ return (b.feature?1:0) - (a.feature?1:0); });
   if (!withImg.length) return;
   function makeItem(ev){
     var b = document.createElement("button");
-    b.className = "mq-item";
+    b.className = "mq-item" + (ev.feature ? " mq-feature" : "");
     b.type = "button";
     b.setAttribute("aria-label", ev.t + " の詳細を開く");
     var im = document.createElement("img");
@@ -1145,6 +1198,9 @@ function currentList(){
     var diff = parseD(a.d) - parseD(b.d);
     return state.sort === "asc" ? diff : -diff;
   });
+  if (state.tab === "upcoming" && state.sort === "asc"){
+    arr.sort(function(a,b){ return (b.feature?1:0) - (a.feature?1:0); });
+  }
   return arr;
 }
 
@@ -1191,7 +1247,7 @@ function render(){
   grid.className = "grid";
   viewList.forEach(function(ev, i){
     var card = document.createElement("div");
-    card.className = "card";
+    card.className = "card" + (ev.feature ? " feature" : "");
     var altT = ev.t.replace(/"/g,"");
     var face = ev.img
       ? '<div class="face">' + (ev.imgs && ev.imgs.length > 1
@@ -1200,6 +1256,7 @@ function render(){
       : '<div class="face">' + placeholderHTML(ev) + '</div>';
     card.innerHTML = face +
       '<div class="cbody">' +
+        (ev.feature ? '<span class="fbadge">' + (LANG === "en" ? "OUR OWN SHOW" : "自主企画") + '</span>' : '') +
         '<div class="cdate">' + fmtDate(ev) + countChip(ev) + '</div>' +
         '<h3 class="ctitle"></h3>' +
         playChipHTML(ev) +
@@ -1208,7 +1265,23 @@ function render(){
         noteCardHTML(ev) +
         (ev.upcoming && ev.soldout ? '<span class="creserve soldout">' + "<span class='tlab'>SOLD OUT</span><span class='tstub'>✕</span></span>" : (ev.upcoming && ev.link ? (isFormEvent(ev) ? '<button type="button" class="creserve" data-rsv="1">' + "<span class='tlab'>TICKET</span><span class='tstub'>→</span></button>" : (ev.links && ev.links.length > 1 ? '<button type="button" class="creserve" data-links="1">' + "<span class='tlab'>TICKET</span><span class='tstub'>→</span></button>" : '<a class="creserve" href="' + ev.link + '" target="_blank" rel="noopener">' + "<span class='tlab'>TICKET</span><span class='tstub'>→</span></a>")) : '')) +
       '</div>';
-    card.querySelector(".ctitle").textContent = ev.t;
+    if (ev.feature){
+      var m = ev.t.match(/^(.*?)『(.*)』$/);
+      if (m){
+        var main = m[2].replace(/\s+(vol\.\S+)$/, "\u0001$1");
+        var parts = main.split(" Fine,Great");
+        var lines = parts.length === 2
+          ? [parts[0], "Fine,Great" + parts[1].replace("\u0001", " ")]
+          : [m[2]];
+        card.querySelector(".ctitle").innerHTML =
+          '<span class="ft-presents">' + m[1].trim() + '</span>' +
+          lines.map(function(L){ return '<span class="ft-line">' + L + '</span>'; }).join("");
+      } else {
+        card.querySelector(".ctitle").textContent = ev.t;
+      }
+    } else {
+      card.querySelector(".ctitle").textContent = ev.t;
+    }
     card.querySelector(".cvenue").textContent = vText(ev);
     card.querySelector(".cacts").textContent = aText(ev);
     if (ev.n) card.querySelector(".cacts").classList.add("clamp");
@@ -1352,6 +1425,7 @@ function renderLB(){
   document.getElementById("lbMeta").innerHTML = metaDetailHTML(ev);
   var lbNoteEl = document.getElementById("lbNote");
   lbNoteEl.innerHTML = noteDetailHTML(ev);
+  document.getElementById("lbDesc").textContent = ev.desc || "";
   var lbVenue = document.getElementById("lbVenue");
   lbVenue.innerHTML = "";
   var vlink = document.createElement("a");

@@ -1135,7 +1135,7 @@ EVENTS.forEach(function(ev){ ev.upcoming = endOf(ev) >= today; });
     var base = ev.img ? ev.img.split("/").pop().replace(/\.[^.]+$/, "") : "";
     if (!base && ev.imgs && ev.imgs.length) base = ev.imgs[0].split("/").pop().replace(/\.[^.]+$/, "");
     if (!base) base = "live" + i;
-    var slug = ev.d + "-" + base;
+    var slug = ev.d.replace(/-/g, "") + "-" + base;
     if (seen[slug]) slug = slug + "-" + i;
     seen[slug] = true;
     ev.slug = slug;
@@ -1143,7 +1143,7 @@ EVENTS.forEach(function(ev){ ev.upcoming = endOf(ev) >= today; });
 })();
 function evURL(ev){ return location.origin + location.pathname + "#" + ev.slug; }
 function setHash(slug){
-  var url = slug ? "#" + slug : location.pathname + location.search;
+  var url = location.pathname + (slug ? "#" + slug : "");
   try { history.replaceState(null, "", url); } catch(e){}
 }
 
@@ -1756,7 +1756,8 @@ function openFromHash(){
   var slug = decodeURIComponent((location.hash || "").replace(/^#/, ""));
   if (!slug) return false;
   var ev = null;
-  EVENTS.forEach(function(e){ if (e.slug === slug) ev = e; });
+  var norm = slug.replace(/^(\d{4})-(\d{2})-(\d{2})-/, "$1$2$3-");
+  EVENTS.forEach(function(e){ if (e.slug === norm) ev = e; });
   if (!ev) return false;
   state.tab = ev.upcoming ? "upcoming" : "past";
   state.year = "all";

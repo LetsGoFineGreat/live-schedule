@@ -654,6 +654,7 @@
       <div class="lb-actions">
         <span id="lbReserve"></span>
         <span id="lbCal"></span>
+        <span id="lbShare"></span>
       </div>
       <div class="lb-form-wrap" id="lbFormWrap" hidden>
         <form class="rf-box" id="rfForm" method="post" target="fg-rsv-frame" action="https://docs.google.com/forms/d/e/1FAIpQLSd9ee0_QiTh_O82xUE5_YMErL1N2vmp8WzcCH5yEUXa5ghCNw/formResponse">
@@ -1127,6 +1128,25 @@ var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
 EVENTS.forEach(function(ev){ ev.upcoming = endOf(ev) >= today; });
 
+/* 公演ごとのURL（#日付-スラッグ）で詳細を直接開けるようにする */
+(function(){
+  var seen = {};
+  EVENTS.forEach(function(ev, i){
+    var base = ev.img ? ev.img.split("/").pop().replace(/\.[^.]+$/, "") : "";
+    if (!base && ev.imgs && ev.imgs.length) base = ev.imgs[0].split("/").pop().replace(/\.[^.]+$/, "");
+    if (!base) base = "live" + i;
+    var slug = ev.d + "-" + base;
+    if (seen[slug]) slug = slug + "-" + i;
+    seen[slug] = true;
+    ev.slug = slug;
+  });
+})();
+function evURL(ev){ return location.origin + location.pathname + "#" + ev.slug; }
+function setHash(slug){
+  var url = slug ? "#" + slug : location.pathname + location.search;
+  try { history.replaceState(null, "", url); } catch(e){}
+}
+
 var upcoming = EVENTS.filter(function(e){return e.upcoming;});
 var past = EVENTS.filter(function(e){return !e.upcoming;});
 
@@ -1490,6 +1510,17 @@ function renderLB(){
   document.getElementById("lbCal").innerHTML = ev.upcoming
     ? '<a class="calbtn" href="' + calURL(ev) + '" target="_blank" rel="noopener">' + T("cal") + '</a>'
     : "";
+  setHash(ev.slug);
+  document.title = ev.t + " | Fine,Great LIVE SCHEDULE";
+  var shareEl = document.getElementById("lbShare");
+  shareEl.innerHTML = '<button type="button" class="calbtn" id="lbShareBtn">' + (LANG === "en" ? "Copy link" : "この公演のURLをコピー") + '</button>';
+  document.getElementById("lbShareBtn").addEventListener("click", function(){
+    var btn = this, url = evURL(ev);
+    function done(){ btn.textContent = LANG === "en" ? "Copied!" : "コピーしたよ！"; setTimeout(function(){ btn.textContent = LANG === "en" ? "Copy link" : "この公演のURLをコピー"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ prompt("URL", url); });
+    } else { prompt("URL", url); }
+  });
   var label = (lbIdx+1) + " / " + viewList.length;
   document.getElementById("lbCount").textContent = label;
   document.getElementById("lbTopCount").textContent = label;
@@ -1507,6 +1538,8 @@ function openLB(i, withForm){
   document.getElementById("lbClose").focus();
 }
 function closeLB(){
+  setHash(null);
+  document.title = "Fine,Great LIVE SCHEDULE";
   stopLbCycle();
   zoomReset(false);
   lb.classList.remove("open");
@@ -1717,6 +1750,27 @@ lb.addEventListener("touchend", function(e){
 lb.addEventListener("touchcancel", function(){ touchX = null; touchY = null; touchMulti = false; }, {passive:true});
 
 render();
+
+/* URLの #スラッグ で指定された公演の詳細を開く */
+function openFromHash(){
+  var slug = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  if (!slug) return false;
+  var ev = null;
+  EVENTS.forEach(function(e){ if (e.slug === slug) ev = e; });
+  if (!ev) return false;
+  state.tab = ev.upcoming ? "upcoming" : "past";
+  state.year = "all";
+  state.sort = ev.upcoming ? "asc" : "desc";
+  render();
+  var idx = viewList.indexOf(ev);
+  if (idx >= 0){ openLB(idx); return true; }
+  return false;
+}
+openFromHash();
+window.addEventListener("hashchange", function(){
+  if (!location.hash){ if (lb.classList.contains("open")) closeLB(); return; }
+  openFromHash();
+});
 /* ---------- フライヤー複数色の自動切り替え（imgs を持つ公演のみ） ---------- */
 var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cycleStack(stack, dots, delay){
